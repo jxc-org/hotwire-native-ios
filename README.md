@@ -12,7 +12,9 @@ Read more on [native.hotwired.dev](https://native.hotwired.dev).
 
 ## jxc-org fork
 
-This is the jxc-org fork used by birthdaze, lumberlog and costco-checker. Run the tests with `make test` (the newest available iPhone simulator; `make help` lists the targets). CI runs the same target on a GitHub-hosted macOS runner for pull requests and pushes to main (this repo is public, so it never uses omar or any self-hosted runner).
+This is the jxc-org fork used by birthdaze, gigq, lumberlog and costco-checker. Run the tests with `make test` (the newest available iPhone simulator; `make help` lists the targets). CI runs the same target on a GitHub-hosted macOS runner for pull requests and pushes to main (this repo is public, so it never uses omar or any self-hosted runner).
+
+Closing a modal from the server: `resume_or_redirect_to` (`/resume_historical_location`) closes the modal and does nothing else. `recede_or_redirect_to` (`/recede_historical_location`) closes the modal and also pops the page under it. That is deliberate upstream behavior (see `test_recedeHistoricalLocation` in `Tests/Turbo/Navigator/NavigationHierarchyControllerHistoricalLocationTests.swift`). Over a root page the pop does nothing, so the difference only shows when the modal sits over a pushed page. `refresh_or_redirect_to` closes the modal and reloads the page under it. Use resume when the user should stay where they were. Birthdaze's push-offer sheet used recede and dropped users from the child page to the dashboard; it was fixed in [jxc-org/birthdaze#204](https://github.com/jxc-org/birthdaze/pull/204).
 
 ## Contributing
 
